@@ -5,13 +5,14 @@
 **ShadeCast shows city planners, schools and neighbourhood groups exactly where a new street tree will cut the most air-conditioning energy, using real buildings, real sun paths and last year's weather.**
 
 [![Live demo](https://img.shields.io/badge/demo-live-2f7d5b)](https://aivietnam-aio-felixdoit.github.io/shadecast/)
-[![Video](https://img.shields.io/badge/video-YouTube-c4302b)](VIDEO_URL)
+[![Video](https://img.shields.io/badge/video-YouTube-c4302b)](https://youtu.be/bvGZYW2vPbw)
 [![three.js](https://img.shields.io/badge/three.js-r187-black)](https://threejs.org/)
-[![Green Shift Hacks](https://img.shields.io/badge/Devpost-Green%20Shift%20Hacks-003e54)](https://devpost.com/)
+[![Green Shift Hacks](https://img.shields.io/badge/Devpost-Green%20Shift%20Hacks-003e54)](https://devpost.com/software/h-gok3qu)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 - **[Live demo](https://aivietnam-aio-felixdoit.github.io/shadecast/)**: runs in the browser, no install, no account, no API keys
-- **[Demo video](VIDEO_URL)**: about 2.5 minutes
+- **[Demo video](https://youtu.be/bvGZYW2vPbw)**: 2 minutes 41 seconds
+- **[Devpost submission](https://devpost.com/software/h-gok3qu)**: write-up and gallery
 - Built from scratch during **Green Shift Hacks** (Devpost, December 2026)
 
 ## The problem
