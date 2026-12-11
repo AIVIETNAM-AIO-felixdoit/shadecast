@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ShadeCast finds the street-tree spots that cut the most air-conditioning energy, using real buildings, real sun paths and last year's weather." />
+    <title>ShadeCast · plant the trees that cool the most</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="view"></div>
+    <div id="labels"></div>
+
+    <header class="top">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><circle cx="22" cy="9" r="5" fill="#f6b73c"/><path d="M13 28v-7" stroke="#6b4a32" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="15" r="8" fill="#3f8a3d"/><circle cx="10" cy="13" r="4.5" fill="#57a852"/></svg>
+        <div>
+          <div class="name">ShadeCast</div>
+          <div class="tag">Plant the trees that cool the most</div>
+        </div>
+      </div>
+      <form id="search" class="search" autocomplete="off">
+        <input id="q" placeholder="Search any street or neighbourhood…" />
+        <button type="submit">Go</button>
+      </form>
+      <div class="presets" id="presets"></div>
+    </header>
+
+    <aside class="panel left" id="plan">
+      <h3>1 · Pick a tree</h3>
+      <div class="chips" id="species"></div>
+      <h3>2 · Plant</h3>
+      <div class="row">
+        <button class="btn primary big" id="auto">✨ Find the best <span id="nval">8</span> spots</button>
+      </div>
+      <div class="row tight">
+        <input type="range" id="n" min="1" max="20" value="8" />
+      </div>
+      <div class="row">
+        <label class="seg"><span>Optimise for</span>
+          <select id="goal">
+            <option value="energy">Building energy</option>
+            <option value="balanced">Energy + sidewalk shade</option>
+            <option value="walk">Sidewalk shade</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <button class="btn" id="plantMode">🌱 Plant by click</button>
+        <button class="btn ghost" id="undo" title="Remove last tree">↶</button>
+        <button class="btn ghost" id="clear">Clear</button>
+      </div>
+      <div id="hint" class="hint"></div>
+      <h3>Planted trees</h3>
+      <ol id="treeList" class="trees"></ol>
+    </aside>
+
+    <aside class="panel right" id="impact">
+      <div class="kicker">Estimated yearly impact</div>
+      <div class="big"><span id="kwh">0</span><small>kWh / yr</small></div>
+      <div class="sub">air-conditioning electricity avoided</div>
+      <div class="grid2">
+        <div class="stat"><b id="co2">0</b><span>kg CO₂ / yr</span></div>
+        <div class="stat"><b id="money">$0</b><span>saved / yr</span></div>
+        <div class="stat"><b id="walk">0</b><span>m²·h of new sidewalk shade above 31°C</span></div>
+        <div class="stat"><b id="life">0 t</b><span>CO₂ over 20 yrs</span></div>
+      </div>
+      <div class="legend">
+        <div class="bar"></div>
+        <div class="lbl"><span>little sun</span><span>walls: yearly sun in hot hours</span><span>lots</span></div>
+        <div class="cool"><i></i>sun blocked by your new trees</div>
+      </div>
+      <details id="assump">
+        <summary>Assumptions (edit me)</summary>
+        <label>AC efficiency (COP)<input type="number" step="0.1" id="p_cop" value="3.2" /></label>
+        <label title="Not every sunlit room is air-conditioned while the sun is on it">Sun heat that becomes AC load<input type="number" step="0.05" id="p_ac" value="0.2" /></label>
+        <label>Window-to-wall ratio<input type="number" step="0.05" id="p_wwr" value="0.3" /></label>
+        <label>Glass solar gain (SHGC)<input type="number" step="0.05" id="p_shgc" value="0.5" /></label>
+        <label>Grid kg CO₂ / kWh<input type="number" step="0.01" id="p_grid" value="0.681" /></label>
+        <label>Electricity $ / kWh<input type="number" step="0.01" id="p_price" value="0.10" /></label>
+        <p class="fine" id="gridNote"></p>
+      </details>
+      <div class="actions">
+        <button class="btn" id="export">⬇ Plan (GeoJSON)</button>
+        <button class="btn" id="copy">⧉ Copy summary</button>
+      </div>
+      <div class="meta" id="meta"></div>
+    </aside>
+
+    <footer class="timebar">
+      <button class="btn round" id="play" title="Play the day">▶</button>
+      <div class="tb-main">
+        <div class="tb-head"><span id="dayLabel">Hottest day</span><span id="clock" class="mono">15:00</span><span id="alt" class="mono"></span></div>
+        <input type="range" id="time" min="300" max="1200" value="900" step="5" />
+      </div>
+      <label class="toggle"><input type="checkbox" id="heatToggle" checked /> Heat view</label>
+    </footer>
+
+    <div id="loading" class="loading">
+      <div class="card">
+        <div class="spinner"></div>
+        <div id="loadText">Loading city…</div>
+        <div class="prog"><div id="loadBar"></div></div>
+      </div>
+    </div>
+    <div class="credits">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors · Weather: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> (CC BY 4.0) · Sun: SunCalc · 3D: three.js</div>
+    <div id="toast" class="toast"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

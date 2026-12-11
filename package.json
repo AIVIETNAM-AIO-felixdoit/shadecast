@@ -1,0 +1,23 @@
+{
+  "name": "shadecast",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "presets": "node scripts/presets.mjs"
+  },
+  "devDependencies": {
+    "@types/suncalc": "^1.9.2",
+    "@types/three": "^0.187.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "suncalc": "^2.1.4",
+    "three": "^0.187.0"
+  },
+  "license": "MIT"
+}
